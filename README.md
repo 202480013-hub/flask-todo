@@ -1,45 +1,71 @@
-Simple Flask Todo App using SQLAlchemy and SQLite database.
+# Rookout Sample Python Todo Application
 
-For styling [semantic-ui](https://semantic-ui.com/) is used.
+Sample Python Todo Application used with the Rookout Training Workshop.  
+Enhanced with a REST API feature that supports full CRUD operations on **Todos**.
 
-### Setup
-Create project with virtual environment
+---
 
-```console
-$ mkdir myproject
-$ cd myproject
-$ python3 -m venv venv
-```
+## 📌 API Endpoints
 
-Activate it
-```console
-$ . venv/bin/activate
-```
+### Create Todo
+- POST /todos  
+- Request JSON:  
+{
+  "title": "sleep"
+}  
+- Response: 201 Created  
+{
+  "id": "1",
+  "title": "sleep",
+  "completed": true
+}
 
-or on Windows
-```console
-venv\Scripts\activate
-```
+---
 
-Install Flask
-```console
-$ pip install Flask
-$ pip install Flask-SQLAlchemy
-```
+### Read Todos
+- GET /todos → returns all todos  
+- GET /todos/<id> → returns a single todo  
+- Response: 200 OK  
+[
+  {
+    "id": "ABC123XYZ",
+    "title": "Buy milk",
+    "completed": false
+  }
+]
 
-Set environment variables in terminal
-```console
-$ export FLASK_APP=app.py
-$ export FLASK_ENV=development
-```
+---
 
-or on Windows
-```console
-$ set FLASK_APP=app.py
-$ set FLASK_ENV=development
-```
+### Update Todo
+- PUT /todos/<id>  
+- Request JSON:  
+{
+  "title": "Buy bread",
+  "completed": true
+}  
+- Response: 200 OK  
+{
+  "id": "1",
+  "title": "sleep",
+  "completed": true
+}
 
-Run the app
-```console
-$ flask run
-```
+---
+
+### Delete Todo
+- DELETE /todos/<id>  
+- Response: 200 OK  
+{
+  "message": "Deleted"
+}
+
+---
+
+## ⚙️ Technical Notes
+- Data is stored in-memory (no database).  
+- All requests/responses use JSON.  
+- Proper HTTP status codes are returned:  
+  - 201 → Created  
+  - 200 → Success  
+  - 400 → Bad Request  
+  - 404 → Not Found  
